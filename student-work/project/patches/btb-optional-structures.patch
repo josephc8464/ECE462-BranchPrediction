@@ -1,0 +1,17 @@
+diff --git a/src/main/scala/rocket/BTB.scala b/src/main/scala/rocket/BTB.scala
+index 55594d803..2443c6fe7 100644
+--- a/src/main/scala/rocket/BTB.scala
++++ b/src/main/scala/rocket/BTB.scala
+@@ -298,6 +298,12 @@ class BTB(implicit p: Parameters) extends BtbModule {
+     isValid := 0.U
+   }
+ 
++  // Defaults so a BTB without a BHT (bhtParams = None) or without a RAS
++  // (nRAS = 0) elaborates; overridden below when the structure exists.
++  io.resp.bits.bht := 0.U.asTypeOf(new BHTResp)
++  io.ras_head.valid := false.B
++  io.ras_head.bits := 0.U
++
+   if (btbParams.bhtParams.nonEmpty) {
+     val bht = new BHT(btbParams.bhtParams.get)
+     val isBranch = (idxHit & cfiType.map(_ === CFIType.branch).asUInt).orR

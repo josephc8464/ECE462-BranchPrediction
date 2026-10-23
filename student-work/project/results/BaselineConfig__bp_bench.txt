@@ -1,0 +1,13 @@
+bp_bench
+phase          cycles    instret     branch       load        mul  bp_dir_ms  bp_tgt_ms   md_stall    ic_miss    dc_miss
+pattern         65582      40977      16384          0          0       8191          5          0          3          1
+thr_br          93771      49170      16384       8193          0       8191          7          0          1        133
+thr_bl         125599      90129       8192       8193          0       8191          5          0          2        133
+bsearch        389011     243734      45058      22529          0      32767      12291          0          3        655
+towers          79012      56313       4095       8192          0       2048       5121          0          4          0
+qsort          157514     108810      21891      15958          0      12062       2677          0          7        146
+interp          70201      35436       5934       5888          0       2943       5616          0          3          5
+CHECKSUM,533162669505619245
+%Warning: System has stack size 8192 kb which may be too small; suggest 'ulimit -c 11431' or larger
+[UART] UART0 is here (stdin/stdout).
+- /workspace/chipyard/sims/verilator/generated-src/chipyard.harness.TestHarness.BaselineConfig/gen-collateral/TestDriver.v:158: Verilog $finish
